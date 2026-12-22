@@ -1,0 +1,70 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaApplication_mvvm_template.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication_mvvm_template.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="My first Avalonia Application">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Margin="1" BorderBrush="Black" BorderThickness="1">
+            <StackPanel>
+                <Button Content="Click Me"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top" Command="{Binding IncrementSettingCommand}"/>
+
+                <Button Content="Change Greeting"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top" Command="{Binding ChangeGreetingCommand}"/>
+
+                <Button Content="Add Item"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top" Command="{Binding AddItemCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Margin="1" BorderBrush="Black" BorderThickness="1">
+            <StackPanel>
+
+                <TextBlock Text="{Binding Greeting}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+
+                <TextBox Text="{Binding MySetting}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center" />
+
+                <ListBox ItemsSource="{Binding Items}"/>
+
+                <ListBox ItemsSource="{Binding People}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Name}" Margin="5"/>
+                                <TextBlock Text="{Binding Age}" Margin="5"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window>
